@@ -14,7 +14,7 @@ const SO_CHOT_CANH_DONG = Object.freeze({
   CTDC:Object.freeze({soThua:41,soHo:32,dienTich:15479}),
   CTDM:Object.freeze({soThua:32,soHo:25,dienTich:23498}),
   TL1:Object.freeze({soThua:12,soHo:1,dienTich:28480}),
-  VH1:Object.freeze({soThua:2,soHo:1,dienTich:9800})
+  VH1:Object.freeze({soThua:2,soHo:1,dienTich:9500})
 });
 
 /* Tổng mục Tác động lấy từ đúng các số cố định ở trên.

@@ -13,7 +13,7 @@ test('VH1 renders exactly two coded plots and keeps terrain out of cultivated ar
   const {ctx,els}=mapContext();
   vm.runInContext('MAP_DATA=ALL_FIELDS.VH1;veBanDo()',ctx);
   assert.equal(vm.runInContext('MAP_DATA.plots.map(maThuaNotion).join(",")',ctx),'A1,A2');
-  assert.equal(vm.runInContext('MAP_DATA.plots.reduce((s,p)=>s+Number(p.area),0)',ctx),9800);
+  assert.equal(vm.runInContext('MAP_DATA.plots.reduce((s,p)=>s+Number(p.area),0)',ctx),9500);
   assert.equal(vm.runInContext('new Set(MAP_DATA.plots.map(p=>p.farmer)).size',ctx),1);
   assert.equal((els.svgwrap.innerHTML.match(/onclick="chonThua/g)||[]).length,2);
   assert.equal((els.svgwrap.innerHTML.match(/class="nhan-dia-hinh"/g)||[]).length,4);
@@ -40,7 +40,7 @@ test('VH1 is reachable from field tabs and detail pages and included once in tot
   assert.equal(vm.runInContext('tongSoChotCanhDong().soDong',ctx),5);
   assert.equal(vm.runInContext('tongSoChotCanhDong().soThua',ctx),108);
   assert.equal(vm.runInContext('tongSoChotCanhDong().soHo',ctx),77);
-  assert.equal(vm.runInContext('tongSoChotCanhDong().dienTich',ctx),94313.1);
+  assert.equal(vm.runInContext('tongSoChotCanhDong().dienTich',ctx),94013.1);
   assert.match(read('canh-dong.html'),/data-dong="VH1"/);
   assert.match(read('ban-do.html'),/value="VH1"/);
   assert.match(read('chi-tiet.html'),/'vuon-hoc-1':'VH1'/);

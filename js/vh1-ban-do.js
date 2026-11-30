@@ -1,5 +1,5 @@
 /* Vườn Học 1 — DXF cập nhật 30/11/2026, Layout1.
- * Diện tích theo nhãn CAD; tọa độ bản vẽ không phải GPS. */
+ * Diện tích A1 được HTX đính chính thành 4.650 m² ngày 30/11/2026; A2 theo nhãn CAD; tọa độ bản vẽ không phải GPS. */
 const VH1_MAP_DATA = {
   "field": "VH1",
   "fieldName": "Vườn Học 1 — Nam Phước",
@@ -10,7 +10,7 @@ const VH1_MAP_DATA = {
       "farmer": "ANH GIA",
       "symbol": "A1",
       "code": "A1",
-      "area": "4950",
+      "area": "4650",
       "points": [
         [
           20700.64,

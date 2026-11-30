@@ -9,17 +9,18 @@
  * Muốn chốt lại: đối chiếu Notion rồi sửa có chủ đích file này.
  */
 const SO_CHOT_CANH_DONG = Object.freeze({
-  ngayChot:'2026-11-10',
+  ngayChot:'2026-11-30',
   CKOD:Object.freeze({soThua:21,soHo:18,dienTich:17056.1}),
   CTDC:Object.freeze({soThua:41,soHo:32,dienTich:15479}),
   CTDM:Object.freeze({soThua:32,soHo:25,dienTich:23498}),
-  TL1:Object.freeze({soThua:12,soHo:1,dienTich:28480})
+  TL1:Object.freeze({soThua:12,soHo:1,dienTich:28480}),
+  VH1:Object.freeze({soThua:2,soHo:1,dienTich:9800})
 });
 
 /* Tổng mục Tác động lấy từ đúng các số cố định ở trên.
  * Chỉ cần sửa CKOD/CTDC/CTDM khi muốn cập nhật, không sửa tổng ở nơi khác. */
 function tongSoChotCanhDong(){
-  const ds=['CKOD','CTDC','CTDM','TL1'].map(ma=>SO_CHOT_CANH_DONG[ma]);
+  const ds=Object.values(SO_CHOT_CANH_DONG).filter(s=>s && typeof s==='object' && Number.isFinite(s.soThua));
   return Object.freeze({
     soDong:ds.length,
     soThua:ds.reduce((sum,s)=>sum+s.soThua,0),

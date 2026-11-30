@@ -79,17 +79,17 @@ trangChu: {
     tieuDe:  `Ba chương trình đồng hành cùng sào ruộng`,
   },
 
-  /* --- Tiêu đề mục 4 cánh đồng (chữ trong thẻ nằm ở khối `canhDong`) --- */
+  /* --- Tiêu đề mục cánh đồng (chữ trong thẻ nằm ở khối `canhDong`) --- */
   congDong: {
     nhan:    `Cộng đồng canh tác`,
-    tieuDe:  `Bốn cánh đồng, một di sản`,
+    tieuDe:  `Năm cánh đồng, một di sản`,
   },
 
   /* --- Mục 4 con số. Số cố định cộng từ js/canh-dong-so-chot.js. --- */
   tacDong: {
     nhan:    `Tác động của chúng tôi`,
     tieuDe:  `Những con số từ cánh đồng thật`,
-    nhan1:   `tổng diện tích<br>bốn cánh đồng`,
+    nhan1:   `tổng diện tích<br>năm cánh đồng`,
     nhan2:   `hộ nông dân<br>xã viên tham gia`,
     nhan3:   `thửa ruộng<br>được ghi mã riêng`,
     nhan4:   `cánh đồng<br>di sản`,
@@ -136,7 +136,7 @@ veChungToi: {
   },
   canhDongHead: {
     nhan:    `Cộng đồng canh tác`,
-    tieuDe:  `Bốn cánh đồng di sản`,
+    tieuDe:  `Năm cánh đồng di sản`,
     nut:     `Khám phá Cánh Đồng <svg class="nav-arrow" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   },
 },
@@ -254,6 +254,22 @@ canhDong: {
                `Lịch mùa vụ theo tập quán lâu đời của làng`] },
       ],
       nut: [[`canh-dong.html?dong=CTDM&vu=DX27`, `Xem bản đồ &amp; dòng thời gian`], [`san-pham.html`, `Xem các gói sản phẩm`, `phu`]],
+    },
+
+
+    'vuon-hoc-1': {
+      ten: `Cánh đồng Vườn Học&nbsp;1`, tenNgan: `Vườn Học&nbsp;1`,
+      viTri: `Nam&nbsp;Phước`, phu: `Nam&nbsp;Phước`,
+      anh: `img/vuon-hoc-1-ban-do.svg?v=20261130a`,
+      tomTat: `Hai thửa A1 và A2, tổng 9.800&nbsp;m² do Anh Gia canh tác từ vụ Đông Xuân 2027.`,
+      dan: `Vườn Học&nbsp;1 gồm hai thửa A1 và A2 do Anh Gia canh tác, cùng trồng giống VNR20 từ vụ Đông Xuân 2027.`,
+      so: [[`2`,`thửa ruộng`],[`1`,`hộ nông dân`],[`9.800`,`m² diện tích`]],
+      than: [
+        {h:`Hai thửa, một người canh tác`,p:[`A1 có diện tích 4.950&nbsp;m²; A2 có diện tích 4.850&nbsp;m². Hai thửa cùng do Anh Gia canh tác và có hồ sơ sản xuất riêng theo mùa vụ.`]},
+        {h:`Bản đồ cánh đồng`,p:[`Mương tiêu và bờ cách ly được thể hiện riêng trên bản đồ. Diện tích 9.800&nbsp;m² là tổng diện tích ghi cho hai thửa trồng lúa.`]},
+        {h:`Vụ đầu tiên: Đông Xuân 2027`,p:[`Cả hai thửa trồng giống VNR20. Ngày gieo sạ và các mốc canh tác được cập nhật theo hồ sơ mùa vụ.`]}
+      ],
+      nut: [[`canh-dong.html?dong=VH1`,`Xem bản đồ &amp; dòng thời gian`],[`san-pham.html`,`Xem các gói sản phẩm`,`phu`]],
     },
 
     'truong-le-1': {

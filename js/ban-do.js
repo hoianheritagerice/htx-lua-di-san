@@ -84,6 +84,7 @@ const MA_NONG_DAN = {
     'LÊ VĂN THỨC 2/2': 'THUC2',
   },
   // ----- Đồng Mẫu — Cẩm Thanh -----
+  VH1: {'ANH GIA A1':'A1','ANH GIA A2':'A2'},
   TL1: {'ANH TRUNG A1':'A1','ANH TRUNG A2':'A2','ANH TRUNG A3':'A3','ANH TRUNG B1':'B1','ANH TRUNG B2':'B2','ANH TRUNG C1':'C1','ANH TRUNG C2':'C2','ANH TRUNG C3':'C3','ANH TRUNG C4':'C4','ANH TRUNG D1':'D1','ANH TRUNG D2':'D2','ANH TRUNG D3':'D3'},
   CTDM: {
     'PHẠM TRỌNG': 'TRONG',
@@ -120,6 +121,7 @@ const ALL_FIELDS = {
 
 // TL1 riêng file để không sửa hình học ba cánh đồng gốc.
 ALL_FIELDS.TL1 = TL1_MAP_DATA;
+ALL_FIELDS.VH1 = VH1_MAP_DATA;
 let MAP_DATA = ALL_FIELDS[$('selDong').value] || ALL_FIELDS.CKOD;
 
 function banDoTheoVu(field){
@@ -562,7 +564,7 @@ function veBanDo(){
   }
   const canGiuaNhan = d === CTDM_DX27_MAP ? ' dominant-baseline="central"' : '';
   d.zones.forEach(z=>{
-    const laNhanDiaHinhChinh = /^(AO|KÊNH|MƯƠNG|SÔNG|ĐƯỜNG)(?:\s|$)/i.test(z.text);
+    const laNhanDiaHinhChinh = /^(AO|KÊNH|MƯƠNG|SÔNG|ĐƯỜNG|BỜ)(?:\s|$)/i.test(z.text);
     const lopNhanDiaHinh = laNhanDiaHinhChinh ? 'nhan-dia-hinh' : 'vung';
     const zr = z.rot ? ` transform="rotate(${z.rot} ${z.x} ${z.y})"` : '';
     const chiTiet = z.detail ? `<tspan x="${z.x}" dy="1.2em">${escHtml(z.detail)}</tspan>` : '';
@@ -621,7 +623,7 @@ let VU_THEO_DONG_MAP = {}, TT_THEO_DONG_MAP = {};
 function apDungVuTheoDongMap(){
   if(VU_THU_CONG_MAP) return false;
   const sel=$('selVu'); if(!sel||!MAP_DATA) return false;
-  const ma=VU_THEO_DONG_MAP[MAP_DATA.field];
+  const ma=VU_THEO_DONG_MAP[MAP_DATA.field] || MAP_DATA.initialSeason;
   if(!ma||!(/^(HT|DX)\d{2}$/.test(ma))) return false;
   if(!Array.from(sel.options).some(o=>o.value===ma)) sel.add(new Option(ma,ma));
   if(sel.value===ma) return false;
@@ -1519,6 +1521,7 @@ goiAPI({ action: 'getCauHinh' }).then(function (r) {
   if(daChuyen && API_URL.startsWith('http'))napNotion();
 }).catch(function () {});
 
+if(apDungVuTheoDongMap()) doiBanDoTheoVu();
 capNhatGiaoDienKhach();
 
 window.addEventListener('resize', function(){

@@ -260,14 +260,13 @@ canhDong: {
     'vuon-hoc-1': {
       ten: `Cánh đồng Vườn Học&nbsp;1`, tenNgan: `Vườn Học&nbsp;1`,
       viTri: `Nam&nbsp;Phước`, phu: `Nam&nbsp;Phước`,
-      anh: `img/vuon-hoc-1-ban-do.svg?v=20261130b`,
-      tomTat: `Hai thửa A1 và A2, tổng 9.500&nbsp;m² do Anh Gia canh tác từ vụ Đông Xuân 2027.`,
-      dan: `Vườn Học&nbsp;1 gồm hai thửa A1 và A2 do Anh Gia canh tác, cùng trồng giống VNR20 từ vụ Đông Xuân 2027.`,
-      so: [[`2`,`thửa ruộng`],[`1`,`hộ nông dân`],[`9.500`,`m² diện tích`]],
+      anh: `img/vuon-hoc-1-ban-do.svg?v=20261208a`,
+      tomTat: `Thửa A1 rộng 4.650&nbsp;m², do Anh Gia canh tác từ vụ Đông Xuân 2027.`,
+      dan: `Vườn Học&nbsp;1 có thửa A1 do Anh Gia canh tác giống VNR20 từ vụ Đông Xuân 2027.`,
+      so: [[`1`,`thửa ruộng`],[`1`,`hộ nông dân`],[`4.650`,`m² diện tích`]],
       than: [
-        {h:`Hai thửa, một người canh tác`,p:[`A1 có diện tích 4.650&nbsp;m²; A2 có diện tích 4.850&nbsp;m². Hai thửa cùng do Anh Gia canh tác và có hồ sơ sản xuất riêng theo mùa vụ.`]},
-        {h:`Bản đồ cánh đồng`,p:[`Mương tiêu và bờ cách ly được thể hiện riêng trên bản đồ. Diện tích 9.500&nbsp;m² là tổng diện tích ghi cho hai thửa trồng lúa.`]},
-        {h:`Vụ đầu tiên: Đông Xuân 2027`,p:[`Cả hai thửa trồng giống VNR20. Ngày gieo sạ và các mốc canh tác được cập nhật theo hồ sơ mùa vụ.`]}
+        {h:`Bản đồ cánh đồng`,p:[`Bản đồ thể hiện thửa A1, mương tiêu và bờ cách ly.`]},
+        {h:`Vụ đầu tiên: Đông Xuân 2027`,p:[`Ngày gieo sạ và các mốc canh tác được cập nhật theo hồ sơ mùa vụ.`]}
       ],
       nut: [[`canh-dong.html?dong=VH1`,`Xem bản đồ &amp; dòng thời gian`],[`san-pham.html`,`Xem các gói sản phẩm`,`phu`]],
     },

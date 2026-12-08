@@ -85,6 +85,7 @@ const MA_NONG_DAN = {
   },
   // ----- Đồng Mẫu — Cẩm Thanh -----
   VH1: {'ANH GIA A1':'A1'},
+  TL2: {'LƯU HỮU NAM A1':'A1'},
   TL1: {'ANH TRUNG A1':'A1','ANH TRUNG A2':'A2','ANH TRUNG A3':'A3','ANH TRUNG B1':'B1','ANH TRUNG B2':'B2','ANH TRUNG C1':'C1','ANH TRUNG C2':'C2','ANH TRUNG C3':'C3','ANH TRUNG C4':'C4','ANH TRUNG D1':'D1','ANH TRUNG D2':'D2','ANH TRUNG D3':'D3'},
   CTDM: {
     'PHẠM TRỌNG': 'TRONG',
@@ -122,6 +123,7 @@ const ALL_FIELDS = {
 // TL1 riêng file để không sửa hình học ba cánh đồng gốc.
 ALL_FIELDS.TL1 = TL1_MAP_DATA;
 ALL_FIELDS.VH1 = VH1_MAP_DATA;
+ALL_FIELDS.TL2 = TL2_MAP_DATA;
 let MAP_DATA = ALL_FIELDS[$('selDong').value] || ALL_FIELDS.CKOD;
 
 function banDoTheoVu(field){

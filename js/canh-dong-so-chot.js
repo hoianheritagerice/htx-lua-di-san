@@ -9,12 +9,13 @@
  * Muốn chốt lại: đối chiếu Notion rồi sửa có chủ đích file này.
  */
 const SO_CHOT_CANH_DONG = Object.freeze({
-  ngayChot:'2026-11-30',
+  ngayChot:'2026-12-08',
   CKOD:Object.freeze({soThua:21,soHo:18,dienTich:17056.1}),
   CTDC:Object.freeze({soThua:41,soHo:32,dienTich:15479}),
   CTDM:Object.freeze({soThua:32,soHo:25,dienTich:23498}),
   TL1:Object.freeze({soThua:12,soHo:1,dienTich:28480}),
-  VH1:Object.freeze({soThua:1,soHo:1,dienTich:4650})
+  VH1:Object.freeze({soThua:1,soHo:1,dienTich:4650}),
+  TL2:Object.freeze({soThua:1,soHo:1,dienTich:5000})
 });
 
 /* Tổng mục Tác động lấy từ đúng các số cố định ở trên.

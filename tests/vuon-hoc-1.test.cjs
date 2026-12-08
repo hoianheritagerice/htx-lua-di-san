@@ -6,7 +6,7 @@ function mapContext(search='?dong=VH1'){
   els.selDong.value='VH1';els.selVu.value='HT26';
   const ctx=vm.createContext({$:k=>els[k],location:{hash:'',search},URLSearchParams,console:{log(){},warn(){},error(){}},escHtml:s=>String(s),document:{querySelectorAll:()=>[],querySelector:()=>null,getElementById:k=>els[k]},window:{addEventListener(){}},localStorage:{getItem:()=>null},phienHienTai:()=>null,requestAnimationFrame(){}});
   const map=read('js/ban-do.js');
-  vm.runInContext(['js/tl1-ban-do.js','js/ctdm-dx27-ban-do.js','js/vh1-ban-do.js'].map(read).join('\n')+'\n'+map.slice(0,map.indexOf('/* ---------- khởi động ---------- */')),ctx);
+  vm.runInContext(['js/tl1-ban-do.js','js/ctdm-dx27-ban-do.js','js/vh1-ban-do.js','js/tl2-ban-do.js'].map(read).join('\n')+'\n'+map.slice(0,map.indexOf('/* ---------- khởi động ---------- */')),ctx);
   return {ctx,els};
 }
 test('VH1 renders only plot A1 and keeps terrain out of cultivated area',()=>{
@@ -37,10 +37,10 @@ test('VH1 is reachable from field tabs and detail pages and included once in tot
   const ctx=vm.createContext({});
   vm.runInContext(read('js/canh-dong-so-chot.js')+'\n'+read('js/canh-dong-config.js'),ctx);
   assert.equal(vm.runInContext('CAU_HINH_CANH_DONG.dong.VH1.slug',ctx),'vuon-hoc-1');
-  assert.equal(vm.runInContext('tongSoChotCanhDong().soDong',ctx),5);
-  assert.equal(vm.runInContext('tongSoChotCanhDong().soThua',ctx),107);
-  assert.equal(vm.runInContext('tongSoChotCanhDong().soHo',ctx),77);
-  assert.equal(vm.runInContext('tongSoChotCanhDong().dienTich',ctx),89163.1);
+  assert.equal(vm.runInContext('tongSoChotCanhDong().soDong',ctx),6);
+  assert.equal(vm.runInContext('tongSoChotCanhDong().soThua',ctx),108);
+  assert.equal(vm.runInContext('tongSoChotCanhDong().soHo',ctx),78);
+  assert.equal(vm.runInContext('tongSoChotCanhDong().dienTich',ctx),94163.1);
   assert.match(read('canh-dong.html'),/data-dong="VH1"/);
   assert.match(read('ban-do.html'),/value="VH1"/);
   assert.match(read('chi-tiet.html'),/'vuon-hoc-1':'VH1'/);

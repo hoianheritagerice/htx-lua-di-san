@@ -82,14 +82,14 @@ trangChu: {
   /* --- Tiêu đề mục cánh đồng (chữ trong thẻ nằm ở khối `canhDong`) --- */
   congDong: {
     nhan:    `Cộng đồng canh tác`,
-    tieuDe:  `Năm cánh đồng, một di sản`,
+    tieuDe:  `Sáu cánh đồng, một di sản`,
   },
 
   /* --- Mục 4 con số. Số cố định cộng từ js/canh-dong-so-chot.js. --- */
   tacDong: {
     nhan:    `Tác động của chúng tôi`,
     tieuDe:  `Những con số từ cánh đồng thật`,
-    nhan1:   `tổng diện tích<br>năm cánh đồng`,
+    nhan1:   `tổng diện tích<br>sáu cánh đồng`,
     nhan2:   `hộ nông dân<br>xã viên tham gia`,
     nhan3:   `thửa ruộng<br>được ghi mã riêng`,
     nhan4:   `cánh đồng<br>di sản`,
@@ -136,7 +136,7 @@ veChungToi: {
   },
   canhDongHead: {
     nhan:    `Cộng đồng canh tác`,
-    tieuDe:  `Năm cánh đồng di sản`,
+    tieuDe:  `Sáu cánh đồng di sản`,
     nut:     `Khám phá Cánh Đồng <svg class="nav-arrow" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   },
 },
@@ -269,6 +269,19 @@ canhDong: {
         {h:`Vụ đầu tiên: Đông Xuân 2027`,p:[`Ngày gieo sạ và các mốc canh tác được cập nhật theo hồ sơ mùa vụ.`]}
       ],
       nut: [[`canh-dong.html?dong=VH1`,`Xem bản đồ &amp; dòng thời gian`],[`san-pham.html`,`Xem các gói sản phẩm`,`phu`]],
+    },
+
+    'truong-le-2': {
+      ten: `Cánh đồng Trường Lệ&nbsp;2`, tenNgan: `Trường Lệ&nbsp;2`,
+      phu: `Đông Xuân 2027`,
+      anh: `img/truong-le-2-ban-do.svg?v=20261208b`,
+      tomTat: `Thửa A1 rộng 5.000&nbsp;m², do Lưu Hữu Nam canh tác giống ST25.`,
+      dan: `Lưu Hữu Nam bắt đầu canh tác thửa A1 từ vụ Đông Xuân 2027 với giống lúa ST25.`,
+      so: [[`1`,`thửa ruộng`],[`1`,`hộ nông dân`],[`5.000`,`m² diện tích`]],
+      than: [
+        {h:`Bản đồ cánh đồng`,p:[`Bản đồ thể hiện thửa A1 và các tuyến mương tiêu, mương tiêu sinh thái, kênh thủy lợi và đường bê tông.`]}
+      ],
+      nut: [[`canh-dong.html?dong=TL2&vu=DX27`,`Xem bản đồ &amp; dòng thời gian`],[`san-pham.html`,`Xem các gói sản phẩm`,`phu`]],
     },
 
     'truong-le-1': {

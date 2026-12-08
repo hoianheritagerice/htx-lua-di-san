@@ -271,7 +271,7 @@ footer .fl a:hover{opacity:1;color:var(--vang)}
 <link rel="stylesheet" href="css/hieu-ung.css">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <!-- TOÀN BỘ CHỮ CỦA WEBSITE nằm trong file này. Nạp sớm để trang chi tiết dùng được. -->
-<script src="js/noi-dung.js?v=20261208a"></script>
+<script src="js/noi-dung.js?v=20261208b"></script>
 <link rel="stylesheet" href="css/mobile-ui.css?v=20260925a">
 </head>
 <body>
@@ -382,6 +382,7 @@ footer .fl a:hover{opacity:1;color:var(--vang)}
       <button class="field-tab" data-dong="CTDM" aria-label="Đồng Mẫu · Cẩm Thanh" aria-pressed="false" onclick="chonDong(this,'Đồng Mẫu','CTDM')"><span class="field-name">Đồng Mẫu</span><span class="field-place">Cẩm Thanh</span></button>
       <button class="field-tab" data-dong="TL1" aria-label="Trường Lệ 1 · Cẩm Châu" aria-pressed="false" onclick="chonDong(this,'Trường Lệ 1','TL1')"><span class="field-name">Trường Lệ 1</span><span class="field-place">Cẩm Châu</span></button>
       <button class="field-tab" data-dong="VH1" aria-label="Vườn Học 1 · Nam Phước" aria-pressed="false" onclick="chonDong(this,'Vườn Học 1','VH1')"><span class="field-name">Vườn Học 1</span><span class="field-place">Nam Phước</span></button>
+      <button class="field-tab" data-dong="TL2" aria-pressed="false" onclick="chonDong(this,'Trường Lệ 2','TL2')"><span class="field-name">Trường Lệ 2</span></button>
     </div>
     <!-- Danh sách vụ nạp từ máy chủ (CONFIG.VU trong Code.gs). Dòng dưới
          chỉ là bản dự phòng khi chưa gọi được API. -->
@@ -535,8 +536,8 @@ footer .fl a:hover{opacity:1;color:var(--vang)}
      bản cũ trong bộ nhớ đệm mà không ai biết. Dùng ngày + chữ cái,
      khớp với quy ước bên ban-do.html. -->
 <script src="js/bieu-do-thoi-tiet.js?v=20260923a"></script>
-<script src="js/canh-dong-config.js?v=20261130a"></script>
-<script src="js/canh-dong-so-chot.js?v=20261208a"></script>
+<script src="js/canh-dong-config.js?v=20261208b"></script>
+<script src="js/canh-dong-so-chot.js?v=20261208b"></script>
 <script src="js/dem-so.js?v=20260914c"></script>
 <script src="js/canh-dong-ui.js?v=20261110a"></script>
 <script src="js/canh-dong-sinh-thai-art.js?v=20260923i"></script>
@@ -546,7 +547,7 @@ footer .fl a:hover{opacity:1;color:var(--vang)}
 <script>
 /* MỘT chỗ duy nhất khai báo phiên bản bản đồ. Đổi số này khi sửa
    ban-do.html để trình duyệt buộc phải tải bản mới. */
-const VER_BANDO = '3.17';
+const VER_BANDO = '3.18';
 let DONG_HIEN_TAI = 'CKOD';
 /* Vụ đang xem. Đổi ở ô chọn vụ; bản đồ nhúng, dòng thời gian và biểu đồ
    thời tiết đều bám theo biến này. */

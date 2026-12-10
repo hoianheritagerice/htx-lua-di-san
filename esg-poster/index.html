@@ -29,13 +29,14 @@ html[lang=vi] .en,html[lang=en] .vi{display:none!important}
 button{font:inherit;color:inherit}
 .chip{display:inline-block;font-size:var(--s3);line-height:1;font-weight:600;padding:3px 6px;border-radius:4px;background:light-dark(#fbf1d6,#3a3115);color:light-dark(#6b4e07,#f0d48a);white-space:nowrap}
 .dark .chip{background:rgba(227,178,60,.18);color:var(--gold)}
-.lang{display:flex;justify-content:flex-end;gap:6px;padding:10px var(--gut) 0}
+.lang{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;padding:10px var(--gut) 0}
 .lang button{height:32px;padding:0 12px;border:1px solid var(--line);border-radius:16px;background:var(--paper);cursor:pointer;font-weight:600}
 .lang button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.dl{display:none;gap:6px;margin-right:auto}
+.dl{display:none;flex-wrap:wrap;gap:6px;margin-right:auto}
 .site .dl{display:flex}
-.embed .dl{display:none}
+.dl a{height:32px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);text-decoration:none;font-weight:600}
+.embed .dl .esg-print{display:none}
 .embed body{background:transparent}.embed .sheet{margin:0 auto;box-shadow:none}
 #apx{display:none}
 @page{size:A4 landscape;margin:9mm}
@@ -59,7 +60,7 @@ body{font-family:"Be Vietnam Pro",Inter,system-ui,sans-serif}
 </head>
 <body>
 <div class="sheet">
-<div class="lang" id="lang" role="group" aria-label="Ngôn ngữ / Language"><span class="dl"><button id="print-esg" type="button"><span class="vi">In / Lưu PDF</span><span class="en">Print / Save PDF</span></button></span><button data-l="vi" aria-pressed="true">Tiếng Việt</button><button data-l="en" aria-pressed="false">English</button></div>
+<div class="lang" id="lang" role="group" aria-label="Ngôn ngữ / Language"><span class="dl"><a id="dlpdf" href="pdf/Bao-cao-tac-dong-ESG_VI.pdf" download><span class="vi">Tải PDF</span><span class="en">Download PDF</span></a><button id="print-esg" class="esg-print" type="button"><span class="vi">In</span><span class="en">Print</span></button></span><button data-l="vi" aria-pressed="true">Tiếng Việt</button><button data-l="en" aria-pressed="false">English</button></div>
 
 <style>
 .hd{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;border-bottom:3px solid var(--gold)}
@@ -442,7 +443,17 @@ const postH=()=>{if(inFrame)try{parent.postMessage({type:'htx-esg-height',h:Math
 addEventListener('load',postH);new ResizeObserver(postH).observe(document.querySelector('.sheet'));
 $('print-esg').addEventListener('click', () => window.print());
 const lb=$('lang');
-const setL=l=>{l=l==='en'?'en':'vi';document.documentElement.lang=l;document.title=l==='en'?'ESG Poster Heritage Rice':'Poster ESG Lúa Di Sản';lb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));if(location.hash!=='#'+l)location.hash=l};
+const setL = (language) => {
+  const lang = language === 'en' ? 'en' : 'vi';
+  const pdfLanguage = lang === 'en' ? 'EN' : 'VI';
+  $('dlpdf').href = 'pdf/Bao-cao-tac-dong-ESG_' + pdfLanguage + '.pdf';
+  document.documentElement.lang = lang;
+  document.title = lang === 'en' ? 'ESG Poster Heritage Rice' : 'Poster ESG Lúa Di Sản';
+  lb.querySelectorAll('button[data-l]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.l === lang));
+  });
+  if (location.hash !== '#' + lang) location.hash = '#' + lang;
+};
 lb.addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(b)setL(b.dataset.l)});
 addEventListener('hashchange',()=>setL(location.hash.slice(1)));
 setL(location.hash.slice(1));

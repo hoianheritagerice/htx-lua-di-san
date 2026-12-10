@@ -248,7 +248,7 @@ function khoiTaoMenuDiDong(){
     if(bang.classList.contains('mo') && !head.contains(e.target)) dong();
   });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') dong(); });
-  window.addEventListener('resize', function(){ if(window.innerWidth > 680) dong(); });
+  window.addEventListener('resize', function(){ if(window.innerWidth > 820) dong(); });
 }
 
 /* ================== KHỞI ĐỘNG ================== */

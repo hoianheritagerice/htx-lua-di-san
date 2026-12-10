@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Báo cáo Tác động ESG 2025–2026 của HTX Lúa Di Sản Hội An, bản tương tác tiếng Việt và tiếng Anh.">
+<title>Tác động ESG — HTX Lúa Di Sản Hội An</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--nen:#f5f2e8;--nen-2:#efe9d8;--muc:#2b3524;--xanh-dam:#1e4d2b;--xanh-la:#6f9e4b;--xanh-rong:#8bc34a;--dat:#e3d9c4;--dat-som:#b5734a;--vang:#c9a227;--trang:#fffdf8;--xam:#8a9180}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--nen);color:var(--muc);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;line-height:1.15;color:var(--xanh-dam)}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.wrap-hep{max-width:820px;margin:0 auto;padding:0 22px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--dat-som)}
+.topbar{background:var(--xanh-dam);color:#f3ede0;font-size:12.5px;text-align:center;padding:7px 16px}
+.topbar b{color:var(--vang)}
+header{position:sticky;top:0;z-index:40;background:var(--trang);border-bottom:1px solid #e4dcc8}
+.nav{display:flex;align-items:center;gap:20px;height:72px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .logo{width:46px;height:46px;flex:none;object-fit:contain;transition:transform .35s cubic-bezier(.34,1.3,.64,1)}
+.brand:hover .logo{transform:rotate(-6deg) scale(1.06)}
+.brand .bname{font-family:'Playfair Display',serif;font-weight:700;font-size:18px;color:var(--xanh-dam);line-height:1.05}
+.brand .bname small{display:block;font-family:'Be Vietnam Pro',sans-serif;font-weight:400;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--xam)}
+.nav .menu{display:flex;gap:28px;margin-left:26px;flex:1}
+.nav .menu a{font-size:14.5px;font-weight:500;padding:6px 0;position:relative;color:var(--muc)}
+.nav .menu a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:2px;background:var(--dat-som);transition:right .25s}
+.nav .menu a:hover::after,.nav .menu a.active::after{right:0}
+.nav .menu a.active{color:var(--xanh-dam);font-weight:600}
+.nav .acts{display:flex;align-items:center;gap:14px}
+.nav .acts .dangnhap{border:1.5px solid var(--xanh-dam);color:var(--xanh-dam);border-radius:22px;padding:8px 16px;font-weight:600;background:none;cursor:pointer;font-family:inherit;font-size:14px}
+.nav .acts .dangnhap:hover{background:var(--xanh-dam);color:#fff}
+.nav .acts a.icon{position:relative;font-size:14px}
+.nav .acts .dem{position:absolute;top:-8px;right:-10px;background:var(--dat-som);color:#fff;font-size:10px;font-weight:700;min-width:17px;height:17px;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.burger{display:none;background:none;border:none;font-size:24px;color:var(--xanh-dam);cursor:pointer}
+
+footer{background:#182e1a;color:#c9d3c0;font-size:14px;padding:40px 0 24px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+footer .fb{font-family:'Playfair Display',serif;font-size:18px;color:#fff}
+footer .fl{display:flex;gap:20px;font-size:13.5px}
+footer .fl a{opacity:.85}footer .fl a:hover{opacity:1;color:var(--vang)}
+
+.modal-phu{position:fixed;inset:0;background:rgba(20,28,15,.55);display:none;align-items:center;justify-content:center;z-index:80;padding:16px}
+.modal-phu.mo{display:flex}
+.modal{background:#fff;width:100%;max-width:420px;border-radius:18px;padding:26px 24px 30px}
+.modal h2{font-size:22px;margin-bottom:6px}
+.modal p.sub{font-size:13px;color:#6b7263;margin-bottom:16px}
+.form-o{margin-bottom:13px}.form-o label{display:block;font-size:12.5px;font-weight:600;margin-bottom:5px;color:#41503a}
+.form-o input{width:100%;font-family:inherit;font-size:14px;padding:11px;border:1.5px solid #cfc8b4;border-radius:9px;background:#fdfcf8}
+.nut-gui{width:100%;padding:14px;border:none;border-radius:11px;background:var(--xanh-dam);color:#fff;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;margin-top:4px}
+.dong{display:block;margin:14px auto 0;background:none;border:none;color:#8a9180;font-size:13px;cursor:pointer;font-family:inherit}
+
+
+.esg-main{padding:24px 0 44px}
+.esg-links{width:min(100% - 32px,840px);margin:0 auto 14px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.esg-links h1{font-size:clamp(24px,4vw,34px)}
+.esg-links a{color:var(--xanh-dam);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+#htx-esg{display:block;width:100%;max-width:840px;height:660px;border:0;margin:auto;background:var(--trang)}
+footer .fl{flex-wrap:wrap}
+@media(max-width:680px){.nav .acts .dangnhap span{display:none}.esg-main{padding-top:16px}}
+</style>
+<link rel="stylesheet" href="css/hieu-ung.css?v=20261210">
+<link rel="stylesheet" href="css/mobile-ui.css?v=20260925a">
+<script src="js/noi-dung.js?v=20261208b"></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="brand">
+      <img src="img/logo.png" class="logo" alt="Logo HTX Lúa Di Sản Hội An" width="46" height="46">
+      <span class="bname">HTX Lúa Di Sản<small>Hội An</small></span>
+    </a>
+    <nav class="menu" aria-label="Điều hướng chính">
+      <a href="index.html">Trang chủ</a>
+      <a href="ve-chung-toi.html">Về chúng tôi</a>
+      <a href="san-pham.html">Sản phẩm</a>
+      <a href="canh-dong.html">Cánh Đồng</a>
+      <a href="tac-dong-esg.html" class="active" aria-current="page">Tác động ESG</a>
+    </nav>
+    <div class="acts">
+      <button class="dangnhap" onclick="moModal('mpDN')"><span>Đăng nhập</span>👤</button>
+      <button class="burger" aria-label="Mở menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+<main class="esg-main">
+  <div class="esg-links">
+    <h1>Tác động ESG</h1>
+    <a href="esg-poster/#vi">Mở poster riêng để in hoặc chia sẻ</a>
+  </div>
+  <iframe id="htx-esg" title="Báo cáo Tác động ESG 2025–2026 của HTX Lúa Di Sản Hội An"></iframe>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fb"><img class="ft-logo" src="img/logo.png" alt="Logo HTX Lúa Di Sản Hội An" width="38" height="38"><span data-nd="chung.tenDayDu"></span></div>
+    <div class="fl">
+      <a href="index.html">Trang chủ</a>
+      <a href="ve-chung-toi.html">Về chúng tôi</a>
+      <a href="san-pham.html">Sản phẩm</a>
+      <a href="canh-dong.html">Cánh Đồng</a>
+      <a href="tac-dong-esg.html">Tác động ESG</a>
+    </div>
+  </div>
+</footer>
+<div class="modal-phu" id="mpDN">
+  <div class="modal">
+    <h2 data-nd="chung.dangNhap.tieuDe"></h2>
+    <p class="sub" data-nd="chung.dangNhap.dan"></p>
+    <div class="form-o"><label data-nd="chung.dangNhap.nhanUser"></label><input id="dnUser"></div>
+    <div class="form-o"><label data-nd="chung.dangNhap.nhanPass"></label><input id="dnPass" type="password"></div>
+    <div class="fqt-loi" id="dnLoi" style="color:#b03c2a;font-size:13px;min-height:18px"></div><button class="nut-gui nut-noi" id="dnGui" onclick="dangNhap()" data-nd="chung.dangNhap.nut"></button>
+    <button class="dong" onclick="dongModal('mpDN')">Đóng</button>
+  </div>
+</div>
+<script>
+const esgFrame = document.getElementById('htx-esg');
+window.addEventListener('message', (event) => {
+  if (event.source !== esgFrame.contentWindow || event.origin !== location.origin) return;
+  const size = event.data;
+  if (size?.type === 'htx-esg-height' && Number.isFinite(size.h) && size.h > 0) {
+    esgFrame.style.height = Math.ceil(size.h) + 'px';
+  }
+});
+esgFrame.src = 'esg-poster/#vi';
+</script>
+<script src="js/chung.js?v=20261210"></script>
+</body>
+</html>

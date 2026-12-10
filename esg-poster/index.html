@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poster ESG Lúa Di Sản</title>
+<meta name="site-mode" content="on">
+<meta name="claude:search" content="Poster tác động ESG có hai bản độc lập tiếng Việt và tiếng Anh, chuyển bằng nút ngôn ngữ, khổ A4 dọc, mỗi chỉ số gắn mã công bố GRI. Người xem bấm vào từng ô để xem cách tính, nguồn và mức tin cậy, và dùng thanh quy đổi để xem tác động theo số kg gạo mình mua. Bố cục lưới ô đều nhau, ảnh minh họa lớn cho từng trụ cột E, S, G, Kinh tế, nền xanh lúa, điểm nhấn vàng rơm. Còn gọi là ESG impact snapshot, infographic báo cáo bền vững.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: donor/buyer impact sheet, calm, exact, strictly gridded
+   IDEA a printed A4 impact sheet where every figure is a uniform card stamped with its GRI disclosure
+   PICTURE field photo, six key-result cards, pillar photos beside compact card grids, a live per-kg converter
+   COLOUR paddy green #1d4a2a bands, white paper, straw gold #e3b23c for figures on green and GRI chips
+   TYPE Be Vietnam Pro, exactly three sizes: 24 (title, figures), 14 (headings), 12 (everything else)
+   LAYOUT one 18px gutter, one 8px gap; cards share four rows (GRI, figure, unit, label) via subgrid */
+:root{color-scheme:light dark;--bg:light-dark(#e6eae2,#0b130d);--paper:light-dark(#fff,#121c15);--ink:light-dark(#14231a,#e8efe7);--mute:light-dark(#566a5c,#a3b4a6);--green:light-dark(#1d4a2a,#173d22);--fig:light-dark(#1d4a2a,#e3b23c);--gold:#e3b23c;--line:light-dark(#d9e0d6,#2a3a2e);--tint:light-dark(#f3f6f0,#18251b);--gut:18px;--gap:8px;--s1:24px;--s2:14px;--s3:12px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--s3)/1.4 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.sheet{max-width:840px;margin:16px auto;background:var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.sec{padding:14px var(--gut)}
+.vi,.en{display:block}
+html[lang=vi] .en,html[lang=en] .vi{display:none!important}
+.embed dialog{position:absolute;inset:auto 0;margin:0 auto}
+.h{margin:0 0 10px;font-size:var(--s2);line-height:1.3;font-weight:800}
+.dark{background:var(--green);color:#fff}
+button{font:inherit;color:inherit}
+.chip{display:inline-block;font-size:var(--s3);line-height:1;font-weight:600;padding:3px 6px;border-radius:4px;background:light-dark(#fbf1d6,#3a3115);color:light-dark(#6b4e07,#f0d48a);white-space:nowrap}
+.dark .chip{background:rgba(227,178,60,.18);color:var(--gold)}
+.lang{display:flex;justify-content:flex-end;gap:6px;padding:10px var(--gut) 0}
+.lang button{height:32px;padding:0 12px;border:1px solid var(--line);border-radius:16px;background:var(--paper);cursor:pointer;font-weight:600}
+.lang button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.dl{display:none;gap:6px;margin-right:auto}
+.site .dl{display:flex}
+.embed .dl{display:none}
+.embed body{background:transparent}.embed .sheet{margin:0 auto;box-shadow:none}
+#apx{display:none}
+@page{size:A4 landscape;margin:9mm}
+@media print{
+:root{color-scheme:light}
+html,body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Be Vietnam Pro",Inter,system-ui,sans-serif}
+.sheet{margin:0;box-shadow:none;max-width:none}
+.lang,.ctl,.dl{display:none!important}
+.tile{cursor:default}
+.hero-ph{aspect-ratio:auto!important;height:62mm}
+#hero{--c:6!important}
+.pb{break-before:page}
+.pil,.tiles,.tile,.mid,.ft,.gr,.fr,section.dark,.kg,#apx tr{break-inside:avoid}
+.pil{grid-template-columns:minmax(0,1fr) minmax(0,3fr)}
+.pil .tiles{--c:3!important}
+.strip{min-height:70mm}
+#apx{display:block}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+<div class="lang" id="lang" role="group" aria-label="Ngôn ngữ / Language"><span class="dl"><button id="print-esg" type="button"><span class="vi">In / Lưu PDF</span><span class="en">Print / Save PDF</span></button></span><button data-l="vi" aria-pressed="true">Tiếng Việt</button><button data-l="en" aria-pressed="false">English</button></div>
+
+<style>
+.hd{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;border-bottom:3px solid var(--gold)}
+.hd img{width:56px;height:56px;border-radius:50%;display:block}
+.hd h1{margin:0 0 2px;font-size:var(--s1);line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.hd .org{font-size:var(--s2);font-weight:600}
+.hd .meta{display:grid;gap:4px;justify-items:end}
+@media(max-width:600px){.hd{grid-template-columns:48px minmax(0,1fr)}.hd img{width:48px;height:48px}.hd .meta{grid-column:1/-1;justify-items:start;grid-auto-flow:column;justify-content:start}}
+</style>
+<header class="hd sec">
+  <img src="img/logo.jpg" alt="Logo HTX Lúa Di Sản Hội An">
+  <div>
+    <h1><span class="vi">Báo cáo Tác động ESG 2025–2026</span><span class="en">ESG Impact Snapshot 2025–2026</span></h1>
+    <div class="org"><span class="vi">HTX Nông nghiệp – Du lịch – Giáo dục Lúa Di Sản Hội An</span><span class="en">Hoi An Heritage Rice Cooperative</span></div>
+  </div>
+  <div class="meta"><span class="chip"><span class="vi">ĐX 2025–26 + HT 2026</span><span class="en">2 seasons: 2025–26 + 2026</span></span><span class="chip"><span class="vi">Tham chiếu GRI</span><span class="en">With reference to GRI</span></span><span class="chip"><span class="vi">GRI 13 Nông nghiệp</span><span class="en">GRI 13 Agriculture</span></span></div>
+</header>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:var(--gap)}
+.tile{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:2px;align-content:start;text-align:left;padding:8px 10px 10px;border:1px solid var(--line);border-radius:7px;background:var(--paper);cursor:pointer;transition:border-color .15s,background .15s}
+.tile:hover{border-color:var(--gold);background:var(--tint)}
+.tile:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tile .g{justify-self:start;margin-bottom:3px}
+.tile .n{font-size:var(--s1);line-height:1.1;font-weight:800;color:var(--fig);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tile .u{font-weight:600}
+.tile .l{color:var(--mute)}
+.dark .tile{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.16)}
+.dark .tile:hover{background:rgba(255,255,255,.09);border-color:var(--gold)}
+.dark .tile .n{color:var(--gold)}
+.dark .tile .l{color:#c3d6c6}
+@supports not (grid-template-rows:subgrid){.tile{display:flex;flex-direction:column}}
+@media(max-width:720px){.t4,.t5{--c:2!important}.t5 .tile:last-child{grid-column:1/-1}}
+@media(max-width:600px){.t3{--c:2!important}}
+@media(max-width:400px){.tile .n{font-size:20px;white-space:normal;overflow-wrap:anywhere}}
+</style>
+<div class="hero-ph" style="aspect-ratio:21/8;background:var(--green) url(img/hero.jpg) center 60%/cover" role="img" aria-label="Đồng lúa hữu cơ sinh thái của HTX"></div>
+<section class="sec dark" id="secHero">
+  <h2 class="h"><span class="vi">6 kết quả chính · 2 vụ, 3 cánh đồng</span><span class="en">6 key results · 2 seasons, 3 fields</span></h2>
+  <div class="tiles t3" style="--c:3" id="hero"></div>
+</section>
+
+<style>
+.pil{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--gap) 14px;padding:12px var(--gut);border-top:1px solid var(--line)}
+.pw{display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px}
+.pl{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:center;font-weight:800;font-size:var(--s2);line-height:1.2}
+.pl i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:var(--s3)}
+.pp{position:relative;margin:0;border-radius:7px;overflow:hidden;min-height:150px;background:var(--tint)}
+.pp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pp figcaption{position:absolute;inset:auto 0 0;padding:16px 8px 6px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff}
+@media(max-width:600px){.pil{grid-template-columns:1fr}.pp{height:170px;min-height:0}}
+</style>
+<section class="pb">
+  <h2 class="h" style="padding:14px var(--gut) 0"><span class="vi">Chỉ số theo trụ cột E · S · G · Kinh tế</span><span class="en">Indicators by pillar: E · S · G · Economic</span></h2>
+  <div id="esg"></div>
+</section>
+
+<style>
+.mid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;border-top:1px solid var(--line)}
+.strip{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:4px;min-height:280px}
+.strip figure{margin:0;position:relative;overflow:hidden;border-radius:6px}
+.strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.strip figcaption{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;padding:16px 8px 5px;line-height:1.3}
+.strip .tall{grid-row:span 2}
+.strip figure:last-child{grid-column:1/-1}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:6px 0;border-top:1px solid var(--line)}
+.fr>span>.vi,.fr>span>.en{display:inline}
+.fr .v{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.bar{grid-column:1/-1;height:7px;background:var(--tint);border-radius:4px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--green)}
+.bar .new{background:var(--gold)}
+.lg{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;color:var(--mute)}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.lg .vi,.lg .en{display:inline}
+@media(max-width:640px){.mid{grid-template-columns:1fr}}
+</style>
+<section class="sec mid pb" id="secMid">
+  <div class="strip">
+    <figure class="tall"><img src="img/community.jpg" alt="Nông dân liên kết bên xe lúa"><figcaption><span class="vi">Nông hộ liên kết thu hoạch</span><span class="en">Partner farmers at harvest</span></figcaption></figure>
+    <figure><img src="img/harvest.jpg" alt="Gặt lúa"><figcaption><span class="vi">Mùa gặt</span><span class="en">Harvest</span></figcaption></figure>
+    <figure><img src="img/buffer.jpg" alt="Biển vùng đệm sinh thái"><figcaption><span class="vi">Vùng đệm sinh thái</span><span class="en">Buffer zone</span></figcaption></figure>
+    <figure><img src="img/visit.jpg" alt="Du khách nghe chia sẻ trên đồng"><figcaption><span class="vi">Du lịch đồng lúa</span><span class="en">Field tourism</span></figcaption></figure>
+  </div>
+  <div>
+    <h2 class="h"><span class="vi">5 cánh đồng liên kết, ĐX 2026–27</span><span class="en">5 partner fields, 2026–27 season</span></h2>
+    <div id="fields"></div>
+    <div class="lg"><span><i style="background:var(--green)"></i><span class="vi">Đang canh tác</span><span class="en">Active</span></span><span><i style="background:var(--gold)"></i><span class="vi">Mới từ ĐX 26–27</span><span class="en">New from 2026–27</span></span></div>
+  </div>
+</section>
+
+<section class="sec dark" id="secFc">
+  <h2 class="h"><span class="vi">Dự báo vụ Đông Xuân 2026–2027 · mức tin cậy C</span><span class="en">Forecast, winter–spring 2026–27 · confidence C</span></h2>
+  <div class="tiles t5" style="--c:5" id="fc"></div>
+</section>
+
+<style>
+.kg{background:var(--tint)}
+.kgh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;margin-bottom:10px}
+.kgh .h{margin:0}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
+.ctl button{height:32px;padding:0 11px;border:1px solid var(--line);background:var(--paper);border-radius:16px;cursor:pointer;font-weight:600}
+.ctl button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.ctl input{width:90px;height:32px;font:var(--s2) "Be Vietnam Pro",sans-serif;padding:0 8px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);text-align:right}
+.note{margin-top:8px;color:var(--mute)}
+@media(max-width:720px){.kgh{grid-template-columns:1fr}.ctl{justify-content:flex-start}}
+</style>
+<section class="sec kg" id="secKg">
+  <div class="kgh">
+    <h2 class="h"><span class="vi">Mỗi kg gạo anh/chị mua hoặc hỗ trợ tương ứng với</span><span class="en">Every kg of rice you buy or support equals</span></h2>
+    <div class="ctl" id="ctl">
+      <button data-kg="1" aria-pressed="true">1 kg</button>
+      <button data-kg="100" aria-pressed="false">100 kg</button>
+      <button data-kg="300" aria-pressed="false">300 kg</button>
+      <button data-kg="1000" aria-pressed="false">1 t</button>
+      <input id="kgin" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="kg">
+    </div>
+  </div>
+  <div class="tiles t4" style="--c:4" id="rc"></div>
+  <div class="note"><span class="vi">Bình quân 2 vụ: 31.274 kg gạo. 1 kg gạo ↔ 1,67 kg lúa khô ↔ 2,59 m² ruộng trong 1 vụ. 300 kg = lượng gạo 1 gia đình 4 người dùng trong 1 năm. Mỗi ô là một góc nhìn, không cộng dồn.</span><span class="en">Two-season average: 31,274 kg rice. 1 kg rice ↔ 1.67 kg dry paddy ↔ 2.59 m² of field for one season. 300 kg feeds a family of four for a year. Each card is a separate view; do not add them.</span></div>
+</section>
+
+<style>
+.gi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.gr{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;padding:4px 0;border-top:1px solid var(--line);align-items:start}
+.gr .chip{justify-self:start}
+@media(max-width:600px){.gi{grid-template-columns:1fr}}
+</style>
+<section class="sec pb" style="border-top:1px solid var(--line)">
+  <h2 class="h"><span class="vi">Chỉ mục GRI dùng trên poster</span><span class="en">GRI disclosures used on this poster</span></h2>
+  <div class="gi" id="gi"></div>
+</section>
+
+<style>
+.ft{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:18px;border-top:1px solid var(--line);background:var(--tint)}
+.sdg{display:grid;grid-template-columns:repeat(5,28px);gap:4px}
+.sdg span{height:28px;display:grid;place-items:center;color:#fff;font-weight:800;border-radius:3px}
+.conf div{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;margin-bottom:4px}
+.conf b{height:18px;display:grid;place-items:center;border-radius:4px;background:var(--paper);border:1px solid var(--line)}
+.ft a{color:inherit;font-weight:600}
+.ft a .vi,.ft a .en{display:inline}
+@media(max-width:720px){.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}}
+@media(max-width:420px){.ft{grid-template-columns:1fr}}
+</style>
+<footer class="sec ft">
+  <div>
+    <h3 class="h"><span class="vi">Nguồn số liệu</span><span class="en">Sources</span></h3>
+    <span class="vi">Hệ số 4,5 t CO₂e/ha/năm: dự án LCT4VN (VN2025SIN482A103), TS. Nhữ Thùy Trang, ĐH Ghent. Thu nhập tăng thêm: IESEM, TS. Trần Thị Thu Thủy. Kiểm nghiệm: Control Union Vietnam (CUV26090079–082, 162, 165, 359; CUV26100335), VietLabs (VLAB0-251204-007/2; VLAB0-261012-077/1). Lượng phân bón đối chứng: khuyến cáo giống VNR20 (Vinaseed). Lượng thuốc BVTV lúa thường: World Bank (2017). Dinh dưỡng tham chiếu: USDA FoodData Central. Hồ sơ, sổ sách HTX.</span>
+    <span class="en">Emission factor: LCT4VN project, Ghent University. Additional income: IESEM. Laboratory reports: Control Union Vietnam, VietLabs (2025–2026). Fertiliser baseline: VNR20 variety guide (Vinaseed). Nutrition reference: USDA FoodData Central. Cooperative records.</span>
+  </div>
+  <div>
+    <h3 class="h"><span class="vi">Mức tin cậy</span><span class="en">Data confidence</span></h3>
+    <div class="conf">
+      <div><b>A</b><span><span class="vi">Đo đạc, kiểm nghiệm, hợp đồng</span><span class="en">Measured, tested or contracted</span></span></div>
+      <div><b>B</b><span><span class="vi">Tính từ hệ số đã công bố</span><span class="en">Calculated from published factors</span></span></div>
+      <div><b>C</b><span><span class="vi">Dự báo, kế hoạch</span><span class="en">Forecast or plan</span></span></div>
+    </div>
+  </div>
+  <div>
+    <h3 class="h"><span class="vi">Đóng góp SDGs</span><span class="en">SDGs supported</span></h3>
+    <div class="sdg" id="sdg"></div>
+    <p style="margin:8px 0 0"><span class="vi">Bấm vào ô bất kỳ để xem cách tính.</span><span class="en">Tap any card for its method.</span></p>
+  </div>
+</footer>
+<style>
+#apx table{width:100%;border-collapse:collapse;table-layout:fixed}
+#apx th,#apx td{text-align:left;vertical-align:top;padding:5px 6px;border-top:1px solid var(--line)}
+#apx th{font-weight:800;background:var(--tint)}
+#apx td.n{font-weight:800;color:var(--fig)}
+#apx .vi,#apx .en{display:block}
+#apx .chip{white-space:normal;line-height:1.3}
+</style>
+<section id="apx" class="sec pb">
+  <h2 class="h"><span class="vi">Phụ lục · Cách tính, nguồn và mức tin cậy của từng chỉ số</span><span class="en">Annex · Method, source and confidence for each indicator</span></h2>
+  <table><thead><tr><th style="width:11%">GRI</th><th style="width:17%"><span class="vi">Chỉ số</span><span class="en">Indicator</span></th><th style="width:13%"><span class="vi">Giá trị</span><span class="en">Value</span></th><th><span class="vi">Cách tính</span><span class="en">Method</span></th><th style="width:15%"><span class="vi">Nguồn · Mức</span><span class="en">Source · Level</span></th></tr></thead><tbody id="apxb"></tbody></table>
+  <p class="note" style="display:block"><span class="vi">Dải "mỗi kg gạo" trong bản in tính cho 1 kg gạo.</span><span class="en">The per-kg strip in print is shown for 1 kg of rice.</span></p>
+</section>
+</div>
+
+<style>
+dialog{border:0;padding:0;max-width:min(520px,calc(100vw - 32px));width:100%;border-radius:12px;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(8,20,12,.55)}
+.dg{padding:18px 20px 20px;font-size:var(--s2)}
+.dg .top{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:12px;align-items:start}
+.dg .n{font-size:var(--s1);font-weight:800;line-height:1.1;color:var(--fig)}
+.dg .u{font-size:var(--s3);font-weight:600}
+.dg h3{margin:8px 0;font-size:var(--s2);line-height:1.35}
+.dg p{margin:0 0 8px}
+.dg .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dg .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:var(--s1);line-height:1}
+</style>
+<dialog id="dlg"><div class="dg" id="dgc"></div></dialog>
+
+<script>
+{
+const F=(x,d=0)=>x.toLocaleString('vi-VN',{maximumFractionDigits:d,minimumFractionDigits:d});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const B=(v,e)=>`<span class="vi">${esc(v)}</span><span class="en">${esc(e)}</span>`;
+const sw=n=>String(n).replace(/[.,]/g,c=>c==='.'?',':'.');
+const sp=u=>{const p=String(u).split(' · ');return p.length===2?p:[u,u]};
+const pool={};let pid=0;
+const tile=d=>{const id='p'+(pid++);pool[id]=d;const [uv,ue]=sp(d.u);return `<button class="tile" data-p="${id}"><span class="g chip">${esc(d.gri)}</span><span class="n">${B(d.n,sw(d.n))}</span><span class="u">${B(uv,ue)}</span><span class="l">${B(d.vi,d.en)}</span></button>`};
+
+const H={
+ co2:{n:'−18,2',u:'tấn CO₂e · t CO₂e',vi:'Giảm phát thải KNK qua 2 vụ',en:'GHG emissions reduced, 2 seasons',gri:'GRI 305-5 · 13.1',c:'B',sec:'5.1',src:'LCT4VN, TS. Nhữ Thùy Trang (UGent)',
+  dvi:'ĐX 2025–26: 4,0 ha × 2,25 t = 9,0 t. HT 2026: 4,091 ha × 2,25 t = 9,2 t. Hệ số 4,5 t CO₂e/ha/năm (2 vụ) so với canh tác lúa thông thường ở miền Trung.',den:'4.0 ha and 4.091 ha × 2.25 t CO₂e/ha/season versus conventional rice in central Vietnam.'},
+ hh:{n:'78',u:'hộ hưởng lợi · households',vi:'Nông hộ liên kết trực tiếp, 5 cánh đồng',en:'Partner farming households, 5 fields',gri:'GRI 413-1 · 13.12',c:'A',sec:'3',src:'Danh sách liên kết',
+  dvi:'Võng Nhi 32, Thanh Đông 25, Đông Hà 18 (75 hộ đến HT 2026); thêm Trường Lệ 2, Duy Phước 1 từ ĐX 2026–27. Trên 50% nông dân tham gia là nữ giới.',den:'75 households in 3 fields through 2026; 78 in 5 fields from 2026–27. Over half of participating farmers are women.'},
+ cons:{n:'417',u:'người tiêu dùng · consumers',vi:'≈ 104 gia đình 4 người dùng đủ gạo 1 năm',en:'≈ 104 families of four fed for a year',gri:'GRI 416-1 · 13.9',c:'B',sec:'9.6',src:'Tính toán HTX',
+  dvi:'52.123 kg lúa khô × 60% = 31.274 kg gạo ÷ 300 kg/gia đình/năm (2 người lớn, 2 trẻ em) ≈ 104 gia đình ≈ 417 người được dùng gạo không tồn dư thuốc BVTV trong 1 năm. Dự báo ĐX 2026–27: ≈ 138 gia đình, 552 người.',den:'31,274 kg rice ÷ 300 kg per family of four per year ≈ 104 families, 417 people. 2026–27 forecast: ≈ 138 families, 552 people.'},
+ inc:{n:'+2,88',u:'triệu vnđ/sào/vụ · M VND/sào',vi:'Thu nhập tăng thêm cho nông hộ',en:'Additional farmer income',gri:'GRI 203-2 · 13.22',c:'B',sec:'8.1',src:'IESEM, TS. Trần Thị Thu Thủy',
+  dvi:'1,03 triệu từ giá lúa cao hơn và chế biến sâu; 1,85 triệu từ du lịch trải nghiệm. Tổng 2 vụ ≈ 466 triệu vnđ.',den:'1.03 M from premium price and processing, 1.85 M from tourism. ≈ 466 M VND over two seasons.'},
+ val:{n:'9,1–9,2',u:'triệu vnđ/hộ/vụ · M VND/household',vi:'Tổng giá trị mỗi hộ nhận được',en:'Total value per household per season',gri:'GRI 203-2 · 13.21',c:'B',sec:'9.3',src:'Tính toán HTX',
+  dvi:'Thu nhập tăng thêm cộng giá trị HTX đầu tư (đào tạo, kỹ thuật, vật tư, chứng nhận, số hóa, sự kiện), chia cho 75 hộ. ĐX 2025–26 ≈ 9,1; HT 2026 ≈ 9,2.',den:'Additional income plus cooperative services and inputs, shared across 75 households.'},
+ res:{n:'0 / 750',u:'chỉ tiêu phát hiện · detected',vi:'747 hoạt chất thuốc BVTV, 3 độc tố nấm mốc',en:'747 pesticides, 3 mycotoxins tested',gri:'GRI 416-1 · 13.10',c:'A',sec:'5, 6',src:'Control Union Vietnam; VietLabs',
+  dvi:'Lúa, gạo vùng Đông Hà: 747 hoạt chất thuốc BVTV (GC-MS/MS 287, LC-MS/MS 460) và aflatoxin B1, aflatoxin tổng, ochratoxin A đều không phát hiện. Kim loại nặng trong gạo: Cd 0,02–0,22 mg/kg (ngưỡng 0,4), Pb và Hg không phát hiện. Toàn bộ 10 phiếu kiểm nghiệm đất, nước, lúa, gạo gồm 846 lượt chỉ tiêu.',den:'Paddy and rice: 747 pesticide residues and 3 mycotoxins not detected. Rice Cd 0.02–0.22 mg/kg (limit 0.4); Pb and Hg not detected. 846 parameters across 10 lab reports.'},
+};
+
+const MON=v=>v>=1e6?[F(v/1e6,1),'triệu vnđ','M VND']:[F(Math.round(v/100)*100),'vnđ','VND'];
+const KG=[
+ {gri:'GRI 305-5 · 13.1',c:'B',src:'LCT4VN',sec:'9.6',vi:'Giảm phát thải khí nhà kính',en:'GHG emissions reduced',
+  f:k=>{const v=0.582*k;return v>=1000?['−'+F(v/1000,2),'tấn CO₂e','t CO₂e']:['−'+F(v,v<10?2:0),'kg CO₂e','kg CO₂e']},
+  dvi:'18.204 kg CO₂e ÷ 31.274 kg gạo ≈ 0,58 kg/kg. Theo vụ: ĐX 0,51; HT 0,68 (năng suất HT thấp do hạn).',den:'18,204 kg CO₂e ÷ 31,274 kg rice ≈ 0.58 kg/kg (0.51–0.68 by season).'},
+ {gri:'GRI 203-2 · 204-1 · 13.21',c:'B',src:'IESEM; sổ thu mua',sec:'9.6',vi:'Thu nhập tăng thêm cho nông dân; tiền lúa 22.500–25.000 vnđ/kg',en:'Extra farmer income; paddy paid 22,500–25,000 VND/kg',
+  f:k=>{const [n,uv,ue]=MON(14900*k);return ['+'+n,uv,ue]},
+  dvi:'Thu nhập tăng thêm 2,88 triệu vnđ/sào/vụ (giá lúa, chế biến, du lịch) ÷ gạo thu được ≈ 14.900 vnđ/kg gạo. Tiền lúa trả theo giá bao tiêu: 1,67 kg lúa khô × 13.500–15.000 vnđ = 22.500–25.000 vnđ. Hai con số không cộng dồn vì phần giá cao hơn nằm trong cả hai.',den:'Additional income ≈ 14,900 VND per kg rice; paddy payment 22,500–25,000 VND. Not additive: the price premium appears in both.'},
+ {gri:'GRI 101-7 · 13.3',c:'B',src:'Quan sát thực địa HTX',sec:'5',vi:'Môi trường sống cho 20+ loài thủy sinh, côn trùng, chim',en:'Habitat for 20+ species of aquatic life, insects, birds',
+  f:k=>{const lo=259*k,hi=389*k;return hi>=1e6?[F(lo/1e6,1)+'–'+F(hi/1e6,1),'triệu cá thể được sống','million organisms sustained']:hi>=1e4?[F(lo/1e3)+'–'+F(hi/1e3),'nghìn cá thể được sống','thousand organisms sustained']:[F(lo)+'–'+F(hi),'cá thể được sống','organisms sustained']},
+  dvi:'1 kg gạo ↔ 2,59 m² ruộng/vụ × 100–150 cá thể/m² của trên 20 loài ≈ 260–390 cá thể.',den:'2.59 m² per kg × 100–150 organisms/m² of 20+ species ≈ 260–390 organisms.'},
+ {gri:'GRI 13.5 · 13.6',c:'B',src:'Khuyến cáo bón phân giống VNR20 (Vinaseed)',sec:'5.3',
+  f:k=>{const g=222*k;return g>=1000?['−'+F(g/1000,g<1e4?1:0),'kg phân hóa học','kg chemical fertiliser']:['−'+F(g),'g phân hóa học','g chemical fertiliser']},
+  l:k=>{const q=x=>{const g=x*k;return g>=1000?F(g/1000,g<1e4?1:0)+' kg':F(g)+' g'};const a=2.59*k;const av=a>=1e4?F(a/1e4,2)+' ha':F(a,a<10?1:0)+' m²';return ['Urê '+q(52)+', lân '+q(123)+', kali '+q(47)+' không bón trên '+av,'Urea '+sw(q(52))+', superphosphate '+sw(q(123))+', potash '+sw(q(47))+' not applied on '+sw(av)]},
+  dvi:'Khuyến cáo bón phân đơn cho giống VNR20 (Vinaseed), 1 ha: vụ Đông Xuân 200–220 kg urê + 450–500 kg supe lân + 160–180 kg kali clorua; vụ Hè Thu giảm 10% đạm, tăng 15% kali. Bình quân 2 vụ theo diện tích HTX: urê ≈ 199, supe lân 475, kali ≈ 183 kg/ha/vụ. 1 kg gạo ↔ 2,59 m² → ≈ 52 g urê + 123 g supe lân + 47 g kali ≈ 222 g phân hóa học không bón.',den:'VNR20 (Vinaseed) single-fertiliser guide per ha: winter–spring 200–220 kg urea + 450–500 kg superphosphate + 160–180 kg potash; summer–autumn −10% N, +15% K. Two-season average ≈ 199 / 475 / 183 kg/ha. 2.59 m² per kg rice → ≈ 52 g urea + 123 g superphosphate + 47 g potash ≈ 222 g not applied.'},
+ {gri:'GRI 13.6',c:'B',src:'World Bank (2017), Bảng 13',sec:'5.3',
+  f:k=>{const lo=1.2*k,hi=3.0*k;return hi>=1000?['−'+F(lo/1000,1)+'–'+F(hi/1000,1),'lít thuốc BVTV','L of pesticide products']:['−'+F(lo,lo<10?1:0)+'–'+F(hi,hi<10?1:0),'ml thuốc BVTV','ml of pesticide products']},
+  l:k=>{const g=0.61*k;const v=g>=1000?F(g/1000,1)+' kg':F(g,g<10?1:0)+' g';return ['Trừ sâu, cỏ, bệnh không phun (≈ '+v+' hoạt chất)','Insecticide, herbicide, fungicide not sprayed (≈ '+sw(v)+' active ingredient)']},
+  dvi:'Ruộng lúa thông thường dùng ≈ 2,07–2,56 kg hoạt chất thuốc BVTV/ha/vụ, bình quân ≈ 2,34 kg (World Bank 2017, Bảng 13; nông hộ đối chứng, ĐBSCL; 7–8 lần phun/vụ). 1 kg gạo ↔ 2,59 m² → ≈ 0,61 g hoạt chất. Thuốc thương phẩm thường chứa 20–50% hoạt chất → ≈ 1,2–3,0 ml thuốc không phun. Đây là ước tính: chưa có số liệu khảo sát riêng cho Hội An, nơi số lần phun có thể ít hơn.',den:'Conventional rice uses ≈ 2.07–2.56 kg active ingredient/ha/season, mean ≈ 2.34 kg (World Bank 2017, Table 13; Mekong control farms). 2.59 m² per kg rice → ≈ 0.61 g a.i.; products at 20–50% a.i. → ≈ 1.2–3.0 ml not sprayed. Estimate; no Hoi An survey yet.'},
+ {gri:'GRI 416-1 · 13.9',c:'B',src:'Control Union; USDA FoodData Central',sec:'6',vi:'Sắt 0,92 mg, đạm 7,41 g/100 g; so với gạo trắng thường',en:'Iron 0.92 mg, protein 7.41 g per 100 g vs. ordinary white rice',
+  f:()=>['+15%','sắt, đạm +4%','iron, protein +4%'],
+  dvi:'Gạo HTX: đạm 7,41 g/100 g (Control Union 2026), sắt 0,92 mg/100 g (phiếu phân tích dự án). Gạo trắng hạt dài thông thường (USDA, chưa bổ sung vi chất): đạm 7,13 g, sắt 0,80 mg/100 g → đạm +4%, sắt +15%. Magie 9,25 mg/100 g không cao hơn mức tham chiếu nên không đưa vào.',den:'HTX rice: protein 7.41 g, iron 0.92 mg per 100 g. USDA ordinary white rice: 7.13 g, 0.80 mg → protein +4%, iron +15%. Magnesium is not higher and is not claimed.'},
+ {gri:'GRI 413-1 · 13.22',c:'C',src:'Quy định HTX',sec:'6',vi:'Góp quỹ cộng đồng do nông dân làm chủ',en:'Paid into a farmer-owned community fund',
+  f:k=>MON(2000*k),
+  dvi:'Quy định HTX: 50.000 vnđ/khách sử dụng tour. 1 sào ≈ 300 kg gạo/năm kèm 12 lượt trải nghiệm → 12 × 50.000 ÷ 300 = 2.000 vnđ/kg gạo. Ngoài ra ≈ 50 khách tour/tháng → ≈ 30 triệu vnđ/năm vào quỹ.',den:'50,000 VND per tour guest; 1 sào package ≈ 300 kg rice and 12 visits a year → 2,000 VND per kg. Plus ≈ 50 tour guests a month ≈ 30 M VND a year.'},
+ {gri:'GRI 203-1 · 201-4',c:'B',src:'Dự toán HTX',sec:'9.6',vi:'HTX đầu tư cho nông hộ (đào tạo, vật tư, chứng nhận)',en:'Cooperative investment in farmers',
+  f:k=>MON(29150*k),
+  dvi:'911,7 triệu vnđ ÷ 31.274 kg gạo. Từ quỹ nội bộ HTX và một phần huy động từ nguồn lực nhà nước.',den:'911.7 M VND ÷ 31,274 kg rice; cooperative funds plus mobilised state resources.'},
+];
+
+const ESG=[
+ {t:'E',vi:'Môi trường',en:'Environment',img:'p-e.jpg',pos:'35% 50%',cap:'Trứng chim làm tổ trên ruộng · Bird egg in the field',it:[
+  H.co2,
+  {n:'20+',u:'loài/m² · species/m²',vi:'Thủy sinh, côn trùng, chim; 150–200 cá thể/m² cao điểm',en:'Aquatic life, insects, birds; 150–200/m² at peak',gri:'GRI 101-7 · 13.3',c:'B',sec:'5',src:'Quan sát thực địa HTX',
+   dvi:'Mỗi 1 m² ruộng lúa là môi trường sống của trên 20 loài động thực vật thủy sinh, côn trùng, chim chóc; mật độ cao điểm 150–200 cá thể/m².',den:'Each m² of paddy hosts 20+ species, reaching 150–200 individuals/m² at peak.'},
+  {n:'−6,9',u:'tấn phân hóa học · t chemical fertiliser',vi:'Urê, lân, kali không bón trên 8,09 ha·vụ',en:'Urea, phosphate, potash not applied on 8.09 ha·seasons',gri:'GRI 13.5 · 13.6',c:'B',sec:'5.3',src:'Khuyến cáo bón phân giống VNR20 (Vinaseed)',
+   dvi:'Theo khuyến cáo bón phân giống VNR20 (Vinaseed): ĐX 2025–26 (4,0 ha × 210 kg urê, 475 kg supe lân, 170 kg kali) và HT 2026 (4,091 ha × 189 kg urê, 475 kg supe lân, 196 kg kali) → ≈ 6.940 kg không bón: urê ≈ 1.610 kg, supe lân ≈ 3.840 kg, kali ≈ 1.480 kg. Kèm ≈ 19 kg hoạt chất thuốc BVTV không phun (2,34 kg/ha/vụ, World Bank 2017), tương đương ≈ 38–95 lít thuốc thương phẩm.',den:'VNR20 (Vinaseed) fertiliser guide × 8.09 ha·seasons ≈ 6,940 kg not applied (urea ≈ 1,610 kg, superphosphate ≈ 3,840 kg, potash ≈ 1,480 kg), plus ≈ 19 kg pesticide active ingredient (≈ 38–95 L of products).'},
+  {n:'+50–60%',u:'chất hữu cơ đất · soil OM',vi:'Hàm lượng hữu cơ trong đất tăng',en:'Increase in soil organic matter',gri:'GRI 13.5',c:'B',sec:'5',src:'Kết quả phân tích đất HTX',
+   dvi:'Hàm lượng chất hữu cơ trong đất tăng 50–60% so với trước chuyển đổi, nhờ phân hữu cơ compost và vùi rơm rạ.',den:'Soil organic matter up 50–60% versus pre-conversion.'},
+  {n:'−15–20%',u:'lượng nước tưới · irrigation water',vi:'Tiết kiệm so với canh tác thông thường',en:'Saved vs conventional farming',gri:'GRI 303-5 · 13.7',c:'B',sec:'5',src:'Ước tính HTX',
+   dvi:'Tưới ngập – khô xen kẽ giảm 15–20% lượng nước so với phương pháp thông thường.',den:'Alternate wetting and drying cuts irrigation 15–20%.'},
+  {n:'0',u:'chất độc hại đưa vào · toxic inputs',vi:'Từ canh tác, trên 100% diện tích lúa HTX',en:'From farming, across 100% of HTX rice area',gri:'GRI 303-4 · 305-7 · 13.7',c:'A',sec:'5',src:'Quy trình HTX; kiểm nghiệm đất',
+   dvi:'Toàn bộ 8,09 ha·vụ (4,0 ha ĐX 2025–26, 4,091 ha HT 2026; 9,6 ha từ ĐX 2026–27) không dùng phân vô cơ, thuốc BVTV, không đốt rơm rạ. 25 hoạt chất thuốc BVTV trong đất không phát hiện. Chỉ số này không bao gồm khí CH₄ (đã tính ở mục giảm phát thải) và kim loại có sẵn trong đất nền.',den:'All 8.09 ha·seasons farmed without mineral fertiliser, pesticides or straw burning; 25 soil pesticides not detected. Excludes CH₄ and background soil metals.'},
+ ]},
+ {t:'S',vi:'Xã hội',en:'Social',img:'p-s.jpg',pos:'45% 50%',cap:'Nông dân gặp gỡ du khách · Farmers meet visitors',it:[
+  H.hh,
+  {n:'>50%',u:'nữ giới · women',vi:'Nông dân tham gia là phụ nữ',en:'Participating farmers are women',gri:'GRI 405-1 · 13.15',c:'A',sec:'6',src:'Danh sách liên kết',
+   dvi:'Trên 50% nông dân trực tiếp tham gia sản xuất trong 78 hộ liên kết là nữ giới.',den:'Over half of the farmers working in the 78 partner households are women.'},
+  {n:'156',u:'nông dân hưởng lợi · farmers benefiting',vi:'4 nhóm nông hộ, 4 chính sách hỗ trợ',en:'4 farmer groups, 4 support policies',gri:'GRI 413-1 · 13.12 · 13.22',c:'B',sec:'6',src:'Chính sách HTX',
+   dvi:'78 hộ × 2 nông dân/hộ ≈ 156 nông dân, trong 4 nhóm nông hộ: Cẩm Kim; 2 nhóm Cẩm Thanh; nhóm chung Trường Lệ & Duy Phước. Cùng hưởng 4 chính sách: (1) hỗ trợ sức khỏe; (2) chia sẻ rủi ro tài chính đầu vào; (3) môi trường canh tác không hóa chất; (4) kết nối, sinh hoạt cộng đồng nâng cao sức khỏe tinh thần.',den:'78 households × 2 farmers ≈ 156 farmers in 4 groups (Cam Kim; two Cam Thanh groups; Truong Le & Duy Phuoc), all covered by 4 policies: health support, shared input-cost risk, chemical-free work, community connection for wellbeing.'},
+  {n:'5',u:'buổi tập huấn/vụ · trainings/season',vi:'Kỹ thuật cho mỗi tổ, 4 buổi họp tổ',en:'Per group, plus 4 group meetings',gri:'GRI 413-1 · 13.22',c:'A',sec:'6',src:'Kế hoạch HTX',
+   dvi:'5 buổi tập huấn và 4 buổi họp tổ mỗi vụ; cán bộ kỹ thuật đồng hành 5 tháng.',den:'5 trainings and 4 group meetings per season; field technician for 5 months.'},
+  H.inc, H.val,
+ ]},
+ {t:'G',vi:'Quản trị',en:'Governance',img:'p-g.jpg',pos:'0% 70%',cap:'Số hóa từng cánh đồng · Digital field records',it:[
+  {n:'TCVN 11041',u:'chuyển đổi hữu cơ · organic conversion',vi:'Chứng nhận cho nông hộ liên kết',en:'Certificates for partner farmers',gri:'GRI 13.23',c:'A',sec:'7.4',src:'Giấy chứng nhận',
+   dvi:'Nông hộ liên kết có chứng nhận chuyển đổi hữu cơ theo TCVN 11041; HTX đang làm hồ sơ chứng nhận hữu cơ.',den:'Partner farmers hold TCVN 11041 conversion certificates; the cooperative is applying for organic certification.'},
+  {n:'78',u:'hồ sơ truy xuất · traceable records',vi:'Nhật ký, quy trình canh tác công khai trên website',en:'Farm logs and protocols public on the website',gri:'GRI 13.23',c:'A',sec:'7',src:'Website HTX',
+   dvi:'Mỗi hộ có hồ sơ truy xuất: nhật ký canh tác, quy trình kỹ thuật, diện tích, sản lượng, tra cứu công khai tại hoianheritagerice.github.io/htx-lua-di-san.',den:'Each household has a public traceability record: farm log, protocol, area and yield.'},
+  {n:'6',u:'đối tác đồng giám sát, đánh giá tác động · partners co-monitoring and assessing impact',vi:'ĐH Ghent (Bỉ), ĐH CN TP.HCM, ĐHSP Đà Nẵng, UBND phường Hội An Đông, phường Hội An, Oxfam (Anh)',en:'Ghent University (Belgium), IUH, UED Da Nang, Hoi An Dong and Hoi An ward committees, Oxfam (UK)',gri:'GRI 2-29',c:'A',sec:'7',src:'Biên bản cam kết',
+   dvi:'6 đối tác: Đại học Ghent (Bỉ); ĐH Công nghiệp TP.HCM; ĐH Sư phạm – ĐH Đà Nẵng; UBND phường Hội An Đông; UBND phường Hội An; Oxfam (Anh). Cùng giám sát, đo lường và đánh giá tác động kỹ thuật, môi trường, xã hội.',den:'6 partners: Ghent University (Belgium); Industrial University of Ho Chi Minh City; University of Education – Da Nang; Hoi An Dong and Hoi An ward committees; Oxfam (UK). Together they monitor, measure and assess technical, environmental and social impact.'},
+  {n:'100%',u:'bao tiêu · offtake',vi:'Sản lượng thu mua, giá cao hơn ≥ 40% lúa thường',en:'Of harvest bought, ≥ 40% above local price',gri:'GRI 204-1 · 13.21',c:'A',sec:'7',src:'Hợp đồng LKSX',
+   dvi:'Hợp đồng liên kết sản xuất: thu mua 100% sản lượng đạt chuẩn; lúa khô 15.000 vnđ/kg (ĐX 2025–26), 13.500 vnđ/kg (HT 2026), cao hơn ít nhất 40% giá lúa thường tại địa phương.',den:'100% of compliant harvest bought at 13,500–15,000 VND/kg dry paddy, at least 40% above local price.'},
+  {n:'50–100%',u:'chi phí vật tư · input costs',vi:'HTX hỗ trợ ngay đầu vụ, giảm rủi ro đầu vào',en:'Covered at season start, cutting input risk',gri:'GRI 203-2 · 13.22',c:'A',sec:'7',src:'Hợp đồng LKSX',
+   dvi:'ĐX 2025–26, HT 2026: hỗ trợ 100% vật tư. Từ ĐX 2026–27: hỗ trợ 50%, phần còn lại cho vay trong vụ. Nông dân không chịu áp lực chi phí đầu vào và rủi ro đầu ra.',den:'100% of inputs covered in 2025–26 and 2026; from 2026–27, 50% covered and 50% lent within the season.'},
+  {n:'300–375',u:'kg lúa khô/sào/vụ · kg paddy/sào',vi:'Năng suất mục tiêu cho nông hộ',en:'Target yield for farmers',gri:'GRI 13.9 · 13.22',c:'B',sec:'8.2',src:'Sổ sản lượng',
+   dvi:'ĐX 2025–26 đạt 350–375 kg/sào. HT 2026 đạt 275 kg/sào do hạn hán, thấp hơn mục tiêu.',den:'350–375 kg/sào in 2025–26; 275 kg/sào in the 2026 drought season.'},
+ ]},
+ {t:'₫',vi:'Kinh tế',en:'Economic',img:'p-k.jpg',pos:'50% 40%',cap:'Chi trả tiền lúa tận hộ · Paying farmers for paddy',it:[
+  {n:'748,1',u:'triệu vnđ · M VND',vi:'Giá trị lúa thu mua 2 vụ',en:'Paddy value, 2 seasons',gri:'GRI 201-1',c:'B',sec:'8.4',src:'Sổ thu mua',
+   dvi:'ĐX: 29.625 kg × 15.000 vnđ ≈ 444,4 triệu; HT: 22.498 kg × 13.500 vnđ ≈ 303,7 triệu. Tiền thực chi cập nhật khi phát hành báo cáo chính thức.',den:'Expected value at contracted prices; actual payments added in the official report.'},
+  {n:'466',u:'triệu vnđ · M VND',vi:'Thu nhập tăng thêm cho nông hộ, 2 vụ',en:'Additional farmer income, 2 seasons',gri:'GRI 203-2 · 13.21',c:'B',sec:'8.1',src:'IESEM',
+   dvi:'2,88 triệu vnđ/sào/vụ × 80 sào (ĐX) + 81,8 sào (HT) ≈ 230 + 236 triệu vnđ.',den:'2.88 M VND/sào/season × area ≈ 230 + 236 M VND.'},
+  {n:'≈ 912',u:'triệu vnđ · M VND',vi:'HTX đầu tư cho nông hộ, 2 vụ',en:'Invested in farmers, 2 seasons',gri:'GRI 203-1 · 201-4',c:'B',sec:'8.5',src:'Dự toán HTX',
+   dvi:'≈ 454,5 triệu (ĐX) + 457,2 triệu (HT): đào tạo, kỹ thuật, vật tư 30 triệu/ha, chứng nhận, số hóa, sự kiện. Từ quỹ nội bộ HTX và một phần huy động từ nguồn lực nhà nước.',den:'From cooperative funds plus a share of mobilised state resources.'},
+  {n:'6,1',u:'triệu vnđ/hộ/vụ · M VND/household',vi:'Giá trị HTX đầu tư cho mỗi hộ',en:'Investment per household per season',gri:'GRI 203-1',c:'B',sec:'8.5',src:'Dự toán HTX',
+   dvi:'911,7 triệu vnđ ÷ 75 hộ ÷ 2 vụ ≈ 6,1 triệu vnđ/hộ/vụ.',den:'911.7 M VND ÷ 75 households ÷ 2 seasons.'},
+  {n:'52,1',u:'tấn lúa khô · t dry paddy',vi:'Tương đương ≈ 31,3 tấn gạo',en:'Equal to ≈ 31.3 t of rice',gri:'GRI 13.9',c:'A',sec:'8.2',src:'Sổ sản lượng',
+   dvi:'ĐX 375/350/375 kg/sào; HT 275 kg/sào do hạn. Tỷ lệ gạo 60%.',den:'Summer–autumn yield fell to 275 kg/sào in drought. Milling ratio 60%.'},
+  {n:'≈ 30',u:'triệu vnđ/năm · M VND/yr',vi:'Quỹ cộng đồng nông dân từ khách tour',en:'Farmer community fund from tour guests',gri:'GRI 413-1 · 13.22',c:'C',sec:'6',src:'Quy định HTX',
+   dvi:'≈ 50 khách tour/tháng × 12 tháng × 50.000 vnđ/khách ≈ 30 triệu vnđ/năm, chưa gồm phần từ gói sào ruộng (2.000 vnđ/kg gạo).',den:'≈ 50 guests a month × 50,000 VND ≈ 30 M VND a year, excluding the sào packages.'},
+ ]},
+];
+
+const FC=[
+ {n:'9,6',u:'ha',vi:'Diện tích, 5 cánh đồng, 78 hộ',en:'Area, 5 fields, 78 households',gri:'GRI 2-6',c:'C',sec:'9.5',src:'Kế hoạch HTX',dvi:'Võng Nhi 1,635 · Thanh Đông 2,24 · Đông Hà 1,75 · Trường Lệ 3,5 · Duy Phước 0,5 ha.',den:'Planned area by field.'},
+ {n:'69',u:'tấn lúa khô · t paddy',vi:'Sản lượng dự kiến',en:'Expected harvest',gri:'GRI 13.9',c:'C',sec:'9.5',src:'Tính toán HTX',dvi:'69.068 kg với năng suất 350–375 kg/sào ≈ 41,4 tấn gạo.',den:'69,068 kg ≈ 41.4 t rice.'},
+ {n:'552',u:'người tiêu dùng · consumers',vi:'≈ 138 gia đình dùng đủ gạo 1 năm',en:'≈ 138 families fed for a year',gri:'GRI 416-1 · 13.9',c:'C',sec:'9.5',src:'Tính toán HTX',dvi:'41.441 kg gạo ÷ 300 kg/gia đình/năm ≈ 138 gia đình × 4 người.',den:'41,441 kg ÷ 300 kg per family of four.'},
+ {n:'−21,7',u:'tấn CO₂e · t CO₂e',vi:'Giảm phát thải khí nhà kính',en:'GHG emissions reduced',gri:'GRI 305-5 · 13.1',c:'C',sec:'9.5',src:'LCT4VN',dvi:'9,625 ha × 2,25 t CO₂e/ha/vụ ≈ 21.656 kg.',den:'9.625 ha × 2.25 t CO₂e/ha/season.'},
+ {n:'1,04',u:'tỷ vnđ · billion VND',vi:'Giá trị lúa thu mua dự kiến',en:'Expected paddy value',gri:'GRI 201-1',c:'C',sec:'9.5',src:'Tính toán HTX',dvi:'69.068 kg × 15.000 vnđ/kg ≈ 1,036 tỷ vnđ. Thu nhập tăng thêm dự kiến 406–554 triệu vnđ.',den:'69,068 kg × 15,000 VND/kg ≈ 1.036 billion VND; additional income 406–554 M VND expected.'},
+];
+
+const GRI=[
+ ['2-6','Hoạt động, chuỗi giá trị','Activities and value chain'],
+ ['2-29','Gắn kết các bên liên quan','Stakeholder engagement'],
+ ['101-7','Thay đổi hiện trạng đa dạng sinh học','Changes to the state of biodiversity'],
+ ['201-1','Giá trị kinh tế tạo ra và phân phối','Economic value generated and distributed'],
+ ['201-4','Hỗ trợ tài chính từ Nhà nước','Financial assistance from government'],
+ ['203-1','Đầu tư hạ tầng, dịch vụ hỗ trợ','Infrastructure investments and services'],
+ ['203-2','Tác động kinh tế gián tiếp','Indirect economic impacts'],
+ ['204-1','Chi mua từ nhà cung cấp địa phương','Spending on local suppliers'],
+ ['303-4 · 303-5','Xả nước · Lượng nước tiêu thụ','Water discharge · Water consumption'],
+ ['305-5','Giảm phát thải khí nhà kính','Reduction of GHG emissions'],
+ ['305-7','Khí thải gây ô nhiễm khác','Other significant air emissions'],
+ ['405-1','Đa dạng giới','Diversity of governance bodies and employees'],
+ ['413-1','Hoạt động gắn với cộng đồng','Local community engagement'],
+ ['416-1','An toàn sức khỏe của sản phẩm','Product health and safety'],
+ ['13.1 · 13.3','Phát thải · Đa dạng sinh học','Emissions · Biodiversity'],
+ ['13.5 · 13.6','Sức khỏe đất · Thuốc BVTV','Soil health · Pesticides use'],
+ ['13.7 · 13.9','Nước · An ninh lương thực','Water · Food security'],
+ ['13.10 · 13.12','An toàn thực phẩm · Cộng đồng','Food safety · Local communities'],
+ ['13.15 · 13.21','Không phân biệt đối xử · Thu nhập đủ sống','Non-discrimination · Living income'],
+ ['13.22 · 13.23','Hòa nhập kinh tế · Truy xuất','Economic inclusion · Traceability'],
+];
+const FIELDS=[['Võng Nhi',32,1.635,0],['Thanh Đông',25,2.24,0],['Đông Hà',18,1.75,0],['Trường Lệ',2,3.5,1],['Duy Phước',1,0.5,1]];
+const SDG=[[1,'#e5243b'],[2,'#dda63a'],[5,'#ff3a21'],[6,'#26bde2'],[8,'#a21942'],[12,'#bf8b2e'],[13,'#3f7e44'],[15,'#56c02b'],[17,'#19486a']];
+const $=id=>document.getElementById(id);
+
+$('hero').innerHTML=[H.co2,H.hh,H.cons,H.inc,H.val,H.res].map(tile).join('');
+$('esg').innerHTML=ESG.map(p=>`<div class="pil"><div class="pw"><div class="pl"><i>${p.t}</i>${B(p.vi,p.en)}</div><figure class="pp"><img src="img/${p.img}" alt="${esc(sp(p.cap)[0])}" style="object-position:${p.pos}"><figcaption>${B(...sp(p.cap))}</figcaption></figure></div><div class="tiles t3" style="--c:3">${p.it.map(tile).join('')}</div></div>`).join('');
+$('fc').innerHTML=FC.map(tile).join('');
+$('gi').innerHTML=GRI.map(g=>`<div class="gr"><span class="chip">${g[0]}</span><span>${B(g[1],g[2])}</span></div>`).join('');
+const mx=Math.max(...FIELDS.map(f=>f[2]));
+$('fields').innerHTML=FIELDS.map(f=>{const a=F(f[2],f[2]<1?1:2);return `<div class="fr"><span><b>${f[0]}</b> · ${B(f[1]+' hộ',f[1]+' households')}</span><span class="v">${B(a+' ha',sw(a)+' ha')}</span><div class="bar"><span class="${f[3]?'new':''}" style="width:${(f[2]/mx*100).toFixed(0)}%"></span></div></div>`}).join('');
+$('sdg').innerHTML=SDG.map(s=>`<span style="background:${s[1]}" title="SDG ${s[0]}">${s[0]}</span>`).join('');
+
+const rc=$('rc'),inp=$('kgin'),ctl=$('ctl');let kg=1;
+const drawKg=()=>{rc.innerHTML=KG.map(m=>{const [n,uv,ue]=m.f(kg);const [lv,le]=m.l?m.l(kg):[m.vi,m.en];return tile(Object.assign({},m,{n,u:uv+' · '+ue,vi:lv,en:le}))}).join('')};
+const setKg=(v,typed)=>{kg=Math.max(1,Math.round(+v||1));if(!typed)inp.value=kg;ctl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.kg===kg)));drawKg()};
+ctl.addEventListener('click',e=>{const b=e.target.closest('button[data-kg]');if(b)setKg(b.dataset.kg)});
+inp.addEventListener('input',()=>setKg(inp.value,true));
+drawKg();
+
+const dlg=$('dlg'),dgc=$('dgc');
+const CT={A:['A · đo đạc','A · measured'],B:['B · tính toán','B · calculated'],C:['C · dự báo','C · forecast']};
+const SRC={'LCT4VN, TS. Nhữ Thùy Trang (UGent)':'LCT4VN, Dr Nhu Thuy Trang (Ghent University)','IESEM, TS. Trần Thị Thu Thủy':'IESEM, Dr Tran Thi Thu Thuy','Tính toán HTX':'Cooperative calculation','Control Union Vietnam; VietLabs':'Control Union Vietnam; VietLabs','IESEM; sổ thu mua':'IESEM; purchase records','Dự toán HTX':'Cooperative budget','Quan sát thực địa HTX':'Cooperative field observation','Khuyến cáo bón phân giống VNR20 (Vinaseed)':'VNR20 fertiliser guide (Vinaseed)','Số liệu HTX':'Cooperative data','Control Union; USDA FoodData Central':'Control Union; USDA FoodData Central','Quy định HTX':'Cooperative regulation','Kết quả phân tích đất HTX':'Soil analysis results','Ước tính HTX':'Cooperative estimate','Quy trình HTX; kiểm nghiệm đất':'Cooperative protocol; soil tests','World Bank (2017), Bảng 13':'World Bank (2017), Table 13','Danh sách liên kết':'Partner household list','Chính sách HTX':'Cooperative policy','Kế hoạch HTX':'Cooperative plan','Giấy chứng nhận':'Certificates','Website HTX':'Cooperative website','Biên bản cam kết':'Signed commitments','Hợp đồng LKSX':'Production-linkage contracts','Sổ thu mua':'Purchase records','Sổ sản lượng':'Yield records','IESEM':'IESEM'};
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-p]');if(!t)return;const d=pool[t.dataset.p];if(!d)return;
+ dgc.innerHTML=`<div class="top"><div><div class="n">${B(d.n,sw(d.n))}</div><div class="u">${B(...sp(d.u))}</div></div><button class="x" aria-label="Close">×</button></div><h3>${B(d.vi,d.en)}</h3><p class="vi">${esc(d.dvi)}</p><p class="en">${esc(d.den)}</p><div class="tags"><span class="chip">${esc(d.gri)}</span><span class="chip">${B('Mức '+CT[d.c][0],'Confidence '+CT[d.c][1])}</span><span class="chip">${B('Nguồn: '+d.src,'Source: '+(SRC[d.src]||d.src))}</span><span class="chip">${B('Báo cáo mục '+d.sec,'Report section '+d.sec)}</span></div>`;
+ dgc.querySelector('.x').onclick=()=>dlg.close();
+ try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}
+ if (inFrame) {
+   const trigger = t.getBoundingClientRect();
+   const height = dlg.getBoundingClientRect().height;
+   const frame = window.frameElement?.getBoundingClientRect();
+   const visibleTop = frame ? Math.max(0, -frame.top) : trigger.top;
+   const visibleBottom = frame ? Math.min(frame.height, parent.innerHeight - frame.top) : trigger.bottom;
+   const desiredTop = (trigger.top + trigger.bottom - height) / 2;
+   const top = Math.max(visibleTop + 8, Math.min(desiredTop, visibleBottom - height - 8));
+   dlg.style.top = (top + window.scrollY) + 'px';
+ }
+});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+const apx=()=>{const seen=new Set();const rows=[];for(const d of Object.values(pool)){const k=d.gri+'|'+d.n+'|'+d.vi;if(seen.has(k))continue;seen.add(k);rows.push(d)}
+ $('apxb').innerHTML=rows.map(d=>{const [uv,ue]=sp(d.u);return `<tr><td><span class="chip">${esc(d.gri)}</span></td><td>${B(d.vi,d.en)}</td><td class="n">${B(d.n+' '+uv,sw(d.n)+' '+ue)}</td><td>${B(d.dvi,d.den)}</td><td>${B((d.src||'')+' · Mức '+d.c,(SRC[d.src]||d.src||'')+' · Level '+d.c)}</td></tr>`}).join('')};
+setKg(1);apx();
+const pl=()=>{const hero=$('secHero'),fc=$('secFc'),mid=$('secMid'),kgs=$('secKg');hero.after(fc);fc.classList.remove('pb');kgs.classList.add('pb');kgs.after(mid);mid.classList.remove('pb');setKg(1)};
+window.printLayout=pl;addEventListener('beforeprint',pl);
+const inFrame=(()=>{try{return window.self!==window.top}catch(_){return true}})();
+if(inFrame)document.documentElement.classList.add('embed');
+if(document.querySelector('meta[name=site-mode]'))document.documentElement.classList.add('site');
+const postH=()=>{if(inFrame)try{parent.postMessage({type:'htx-esg-height',h:Math.ceil(document.querySelector('.sheet').getBoundingClientRect().height)},location.origin)}catch(_){}};
+addEventListener('load',postH);new ResizeObserver(postH).observe(document.querySelector('.sheet'));
+$('print-esg').addEventListener('click', () => window.print());
+const lb=$('lang');
+const setL=l=>{l=l==='en'?'en':'vi';document.documentElement.lang=l;document.title=l==='en'?'ESG Poster Heritage Rice':'Poster ESG Lúa Di Sản';lb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));if(location.hash!=='#'+l)location.hash=l};
+lb.addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(b)setL(b.dataset.l)});
+addEventListener('hashchange',()=>setL(location.hash.slice(1)));
+setL(location.hash.slice(1));
+}
+</script>
+</body>
+</html>

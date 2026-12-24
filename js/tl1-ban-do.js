@@ -22,7 +22,7 @@ const TL1_MAP_DATA = (() => {
     cx: positions[code][0], cy: positions[code][1], svgPath: paths[code]
   }));
   return {
-    field: 'TL1', fieldName: 'Trường Lệ 1 — Cẩm Châu',
+    field: 'TL1', initialSeason: 'DX27', fieldName: 'Trường Lệ 1 — Cẩm Châu',
     viewW: 6010, viewH: 5440, viewX0: 0, viewY0: 0,
     drawing: 'img/truong-le-1-ban-do.svg?v=20261224b',
     plots, zones: []
